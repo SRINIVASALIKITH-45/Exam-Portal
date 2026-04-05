@@ -7,6 +7,7 @@ import {
   ShieldCheck, Zap, Sparkles, Globe, 
   ArrowLeft
 } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function AuthPage() {
   const [activeTab, setActiveTab] = useState('student_login');
@@ -26,7 +27,7 @@ export default function AuthPage() {
     e.preventDefault();
     setError(''); setSuccess(''); setIsLoading(true);
     try {
-      const res = await fetch('http://localhost:3000/api/login', {
+      const res = await fetch(`${API_BASE_URL}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -46,7 +47,7 @@ export default function AuthPage() {
     e.preventDefault();
     setError(''); setSuccess(''); setIsLoading(true);
     try {
-      const res = await fetch('http://localhost:3000/api/register', {
+      const res = await fetch(`${API_BASE_URL}/api/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password, roll, examType })
@@ -69,7 +70,7 @@ export default function AuthPage() {
     e.preventDefault();
     setError(''); setSuccess(''); setIsLoading(true);
     try {
-      const res = await fetch('http://localhost:3000/api/admin/login', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })

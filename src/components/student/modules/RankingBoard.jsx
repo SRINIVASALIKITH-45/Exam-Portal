@@ -5,6 +5,7 @@ import {
     Clock, Activity 
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { API_BASE_URL } from '../../../config';
 
 export default function RankingBoard({ user }) {
     const [data, setData] = useState([]);
@@ -17,7 +18,7 @@ export default function RankingBoard({ user }) {
     const fetchRankings = async () => {
         setLoading(true);
         try {
-            const res = await fetch('http://localhost:3000/api/leaderboard');
+            const res = await fetch(`${API_BASE_URL}/api/leaderboard`);
             const result = await res.json();
             if (result.success) setData(result.data);
         } catch(e) {}

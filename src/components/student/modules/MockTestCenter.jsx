@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, Clock, Lock, ArrowRight, Zap, Calendar, CheckCircle2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../../config';
 
 const CATEGORIES = ['Engineering', 'Banking', 'Railway', 'Civil Services', 'SSC'];
 
@@ -156,7 +157,7 @@ export default function MockTestCenter({ user }) {
     const fetchExams = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`http://localhost:3000/api/exams?category=${encodeURIComponent(category)}`);
+            const res = await fetch(`${API_BASE_URL}/api/exams?category=${encodeURIComponent(category)}`);
             const result = await res.json();
 
             if (result.success && result.data.length > 0) {

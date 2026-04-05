@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 // Sidebar
 import Sidebar from '../components/admin/Sidebar';
@@ -45,7 +46,7 @@ export default function AdminDashboard() {
 
   const fetchStats = async () => {
     try {
-        const res = await fetch('http://localhost:3000/api/admin/stats');
+        const res = await fetch(`${API_BASE_URL}/api/admin/stats`);
         const result = await res.json();
         if (result.success) setStats(result.stats);
     } catch(e) {}
@@ -53,8 +54,8 @@ export default function AdminDashboard() {
 
   const fetchCharts = async () => {
     try {
-        const resReg = await fetch('http://localhost:3000/api/admin/charts/registrations');
-        const resAtt = await fetch('http://localhost:3000/api/admin/charts/exam-attempts');
+        const resReg = await fetch(`${API_BASE_URL}/api/admin/charts/registrations`);
+        const resAtt = await fetch(`${API_BASE_URL}/api/admin/charts/exam-attempts`);
         const regData = await resReg.json();
         const attData = await resAtt.json();
         setCharts({ registrations: regData.data || [], attempts: attData.data || [] });
@@ -64,7 +65,7 @@ export default function AdminDashboard() {
   const fetchData = async (module) => {
     setLoading(true);
     try {
-      const endpoint = `http://localhost:3000/api/admin/${module === 'users' ? 'students' : module}`;
+      const endpoint = `${API_BASE_URL}/api/admin/${module === 'users' ? 'students' : module}`;
       const res = await fetch(endpoint);
       const result = await res.json();
       if (result.success) setData(result.data);
@@ -74,7 +75,7 @@ export default function AdminDashboard() {
 
   const toggleUserBlock = async (userId, currentStatus) => {
     try {
-        const res = await fetch('http://localhost:3000/api/admin/users/toggle-block', {
+        const res = await fetch(`${API_BASE_URL}/api/admin/users/toggle-block`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ userId, status: !currentStatus })
@@ -90,7 +91,7 @@ export default function AdminDashboard() {
 
   const handleAddUser = async (userData) => {
     try {
-        const res = await fetch('http://localhost:3000/api/admin/users', {
+        const res = await fetch(`${API_BASE_URL}/api/admin/users`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(userData)
@@ -103,7 +104,7 @@ export default function AdminDashboard() {
 
   const handleUpdateUser = async (id, userData) => {
     try {
-        const res = await fetch(`http://localhost:3000/api/admin/users/${id}`, {
+        const res = await fetch(`${API_BASE_URL}/api/admin/users/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(userData)
@@ -116,7 +117,7 @@ export default function AdminDashboard() {
 
   const handleDeleteUser = async (id) => {
     try {
-        const res = await fetch(`http://localhost:3000/api/admin/users/${id}`, {
+        const res = await fetch(`${API_BASE_URL}/api/admin/users/${id}`, {
             method: 'DELETE'
         });
         const result = await res.json();

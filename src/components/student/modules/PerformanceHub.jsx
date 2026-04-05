@@ -4,6 +4,7 @@ import {
     ArrowUpRight, AlertCircle, Calendar 
 } from 'lucide-react';
 import { Line, Bar, Radar } from 'react-chartjs-2';
+import { API_BASE_URL } from '../../../config';
 
 export default function PerformanceHub({ user }) {
     const [history, setHistory] = useState([]);
@@ -16,7 +17,7 @@ export default function PerformanceHub({ user }) {
     const fetchHistory = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`http://localhost:3000/api/dashboard-data?userId=${user.id}`);
+            const res = await fetch(`${API_BASE_URL}/api/dashboard-data?userId=${user.id}`);
             const data = await res.json();
             if (data.success) setHistory(data.recentResults);
         } catch (err) { console.error(err); }

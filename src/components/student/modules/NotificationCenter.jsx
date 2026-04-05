@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Bell, Info, AlertCircle, CheckCircle, Clock } from 'lucide-react';
+import { API_BASE_URL } from '../../../config';
 
 export default function NotificationCenter({ user }) {
     const [notifications, setNotifications] = useState([]);
@@ -13,7 +14,7 @@ export default function NotificationCenter({ user }) {
     const fetchNotifications = async () => {
         setLoading(true);
         try {
-            const res = await fetch('http://localhost:3000/api/notifications');
+            const res = await fetch(`${API_BASE_URL}/api/notifications`);
             const data = await res.json();
             if (data.success) {
                 setNotifications(data.data);

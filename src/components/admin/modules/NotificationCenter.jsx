@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Bell } from 'lucide-react';
+import { API_BASE_URL } from '../../../config';
 
 export default function NotificationCenter() {
     const [msg, setMsg] = useState('');
@@ -8,7 +9,7 @@ export default function NotificationCenter() {
     const handleSend = async () => {
         if (!msg) return;
         try {
-            const res = await fetch('http://localhost:3000/api/admin/notifications', {
+            const res = await fetch(`${API_BASE_URL}/api/admin/notifications`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: msg, type })

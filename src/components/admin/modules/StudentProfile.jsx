@@ -6,6 +6,7 @@ import {
     ChevronLeft, PlayCircle
 } from 'lucide-react';
 import { Line, Radar } from 'react-chartjs-2';
+import { API_BASE_URL } from '../../../config';
 
 export default function StudentProfile({ studentId, onBack, setReplayId, setActiveModule }) {
     const [profile, setProfile] = useState(null);
@@ -19,8 +20,8 @@ export default function StudentProfile({ studentId, onBack, setReplayId, setActi
     const fetchProfile = async () => {
         setLoading(true);
         try {
-            const resP = await fetch(`http://localhost:3000/api/admin/students/${studentId}/profile`);
-            const resH = await fetch(`http://localhost:3000/api/admin/students/${studentId}/history`);
+            const resP = await fetch(`${API_BASE_URL}/api/admin/students/${studentId}/profile`);
+            const resH = await fetch(`${API_BASE_URL}/api/admin/students/${studentId}/history`);
             const dataP = await resP.json();
             const dataH = await resH.json();
             if (dataP.success) setProfile(dataP.profile);

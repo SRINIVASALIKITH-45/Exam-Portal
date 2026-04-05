@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, Trash2, Edit, Activity, TrendingUp, BookOpen, Clock, Play, Square, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { API_BASE_URL } from '../../../config';
 
 export default function ExamManagement({ data, fetchData, setActiveModule }) {
     const [showModal, setShowModal] = useState(false);
@@ -15,7 +16,7 @@ export default function ExamManagement({ data, fetchData, setActiveModule }) {
 
     const fetchMonitoring = async () => {
         try {
-            const res = await fetch('http://localhost:3000/api/admin/live-monitoring');
+            const res = await fetch(`${API_BASE_URL}/api/admin/live-monitoring`);
             const result = await res.json();
             if (result.success) setMonitoring(result.data);
         } catch(e) {}
@@ -29,7 +30,7 @@ export default function ExamManagement({ data, fetchData, setActiveModule }) {
                 duration: parseInt(form.duration),
                 totalMarks: parseInt(form.totalMarks)
             };
-            const res = await fetch('http://localhost:3000/api/admin/exams', {
+            const res = await fetch(`${API_BASE_URL}/api/admin/exams`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
@@ -48,14 +49,14 @@ export default function ExamManagement({ data, fetchData, setActiveModule }) {
     const deleteExam = async (examId) => {
         if (!window.confirm('Are you sure you want to delete this exam and all its questions?')) return;
         try {
-            await fetch(`http://localhost:3000/api/admin/exams/${examId}`, { method: 'DELETE' });
+            await fetch(`${API_BASE_URL}/api/admin/exams/${examId}`, { method: 'DELETE' });
             fetchData('exams');
         } catch(e) {}
     };
 
     const updateStatus = async (examId, status) => {
         try {
-            await fetch(`http://localhost:3000/api/admin/exams/${examId}/status`, {
+            await fetch(`${API_BASE_URL}/api/admin/exams/${examId}/status`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status })

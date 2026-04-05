@@ -4,6 +4,7 @@ import {
     ChevronRight, Play, Pause, RotateCcw
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../../../config';
 
 export default function ExamReplay({ attemptId, onBack }) {
     const [steps, setSteps] = useState([]);
@@ -30,7 +31,7 @@ export default function ExamReplay({ attemptId, onBack }) {
     const fetchReplay = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`http://localhost:3000/api/admin/attempts/${attemptId}/replay`);
+            const res = await fetch(`${API_BASE_URL}/api/admin/attempts/${attemptId}/replay`);
             const data = await res.json();
             if (data.success) setSteps(data.data);
         } catch(e) {}

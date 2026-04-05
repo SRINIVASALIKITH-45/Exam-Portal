@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Trophy, Medal, Target, TrendingUp, Calendar, Filter } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { API_BASE_URL } from '../../../config';
 
 export default function Leaderboard() {
     const [data, setData] = useState([]);
@@ -14,7 +15,7 @@ export default function Leaderboard() {
     const fetchData = async () => {
         setLoading(true);
         try {
-            const res = await fetch('http://localhost:3000/api/admin/leaderboard');
+            const res = await fetch(`${API_BASE_URL}/api/admin/leaderboard`);
             const result = await res.json();
             if (result.success) setData(result.data);
         } catch(e) {}

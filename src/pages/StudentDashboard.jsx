@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import StudentSidebar from '../components/student/Sidebar';
+import { API_BASE_URL } from '../config';
 
 // Modules
 import DashboardHome from '../components/student/modules/DashboardHome';
@@ -34,7 +35,7 @@ export default function StudentDashboard() {
 
     const fetchDashboardData = async () => {
         try {
-            const res = await fetch(`http://localhost:3000/api/dashboard-data?userId=${user.id}`);
+            const res = await fetch(`${API_BASE_URL}/api/dashboard-data?userId=${user.id}`);
             const data = await res.json();
             if (data.success) setDashboardData(data);
         } catch (err) { 

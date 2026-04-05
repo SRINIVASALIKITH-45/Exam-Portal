@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, Upload, HelpCircle } from 'lucide-react';
 import Papa from 'papaparse';
+import { API_BASE_URL } from '../../../config';
 
 export default function QuestionBank({ data: exams }) {
     const examId = window.__selectedExam || (exams.length > 0 ? exams[0].id : null);
@@ -16,7 +17,7 @@ export default function QuestionBank({ data: exams }) {
 
     const fetchQuestions = async () => {
         try {
-            const res = await fetch(`http://localhost:3000/api/admin/questions?examId=${examId}`);
+            const res = await fetch(`${API_BASE_URL}/api/admin/questions?examId=${examId}`);
             const result = await res.json();
             if (result.success) setQuestions(result.data);
         } catch(e) {}
@@ -25,7 +26,7 @@ export default function QuestionBank({ data: exams }) {
     const handleSingleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('http://localhost:3000/api/admin/questions', {
+            const res = await fetch(`${API_BASE_URL}/api/admin/questions`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ examId, ...qForm })
@@ -47,7 +48,7 @@ export default function QuestionBank({ data: exams }) {
                 const formatted = results.data.map(q => ({
                     text: q.question, a: q.option_a, b: q.option_b, c: q.option_c, d: q.option_d, correct: parseInt(q.correct), subject: q.subject, difficulty: q.difficulty
                 }));
-                const res = await fetch('http://localhost:3000/api/admin/questions/bulk', {
+                const res = await fetch(`${API_BASE_URL}/api/admin/questions/bulk`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ examId, questions: formatted })

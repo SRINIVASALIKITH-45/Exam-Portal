@@ -11,6 +11,7 @@ import {
 import AuthPage from './pages/AuthPage';
 import AdminDashboard from './pages/AdminDashboard';
 import StudentDashboard from './pages/StudentDashboard';
+import { API_BASE_URL } from './config';
 
 // --- STUDENT COMPONENTS ---
 
@@ -29,7 +30,7 @@ const ExamPage = ({ user }) => {
 
   useEffect(() => {
     if (examId && !isNaN(examId)) {
-      fetch('http://localhost:3000/api/sessions/join', {
+      fetch(`${API_BASE_URL}/api/sessions/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: user.id, examId })
@@ -37,7 +38,7 @@ const ExamPage = ({ user }) => {
     }
 
 
-    fetch(`http://localhost:3000/api/questions?type=${examId || 'jeemains'}`)
+    fetch(`${API_BASE_URL}/api/questions?type=${examId || 'jeemains'}`)
       .then(res => res.json())
       .then(data => {
         setExamData(data);
@@ -79,7 +80,7 @@ const ExamPage = ({ user }) => {
         timeSpentMs: finalTimes[idx]
     }));
 
-    const res = await fetch('http://localhost:3000/api/submit', {
+    const res = await fetch(`${API_BASE_URL}/api/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ 
